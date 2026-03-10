@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPlan – AI Academic Productivity</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080C10; color: #E8DDD0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0D1219; }
+    ::-webkit-scrollbar-thumb { background: #1A2535; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #243347; }
+  </style>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SMARTPLAN LOCAL CONFIG
+       If your frontend/.env is not being read, paste your API keys here.
+       This is a reliable fallback for local development.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+    window.__SMARTPLAN_CONFIG__ = {
+      // Paste your OpenAI key here (starts with sk-proj- or sk-)
+      OPENAI_KEY: "PASTE_YOUR_OPENAI_KEY_HERE",
+
+      // OR paste your Anthropic key here (starts with sk-ant-api03-)
+      ANTHROPIC_KEY: "PASTE_YOUR_ANTHROPIC_KEY_HERE",
+    };
+  </script>
+
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
