@@ -8,6 +8,8 @@ export default function Register() {
   const [email, setEmail]     = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [showPwd, setShowPwd] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [err, setErr]         = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
@@ -53,22 +55,58 @@ export default function Register() {
 
         <form onSubmit={handleSubmit}>
           {[
-            { label:"Full Name",  val:name,     set:setName,    type:"text" },
-            { label:"Email",      val:email,    set:setEmail,   type:"email" },
-          ].map(f => (
-            <div key={f.label} style={{ marginBottom:16 }}>
-              <label style={{ fontSize:12, color:T.boneDim, fontWeight:600, display:"block", marginBottom:6, textTransform:"uppercase", letterSpacing:0.6 }}>{f.label}</label>
-              <input type={f.type} value={f.val} onChange={e=>f.set(e.target.value)} required
-                style={{ width:"100%", background:T.surface, border:"1px solid "+T.border, borderRadius:10, padding:"11px 14px", color:T.bone, fontSize:13, outline:"none" }}
-                onFocus={e=>e.target.style.borderColor=T.teal} onBlur={e=>e.target.style.borderColor=T.border} />
-            </div>
-          ))}
+  { label:"Full Name", val:name, set:setName, type:"text", placeholder:"Your full name" },
+  { label:"Email", val:email, set:setEmail, type:"email", placeholder:"Enter your mail" },
+].map(f => (
+  <div key={f.label} style={{ marginBottom:16 }}>
+    
+    <label
+      style={{
+        fontSize:12,
+        color:T.boneDim,
+        fontWeight:600,
+        display:"block",
+        marginBottom:6,
+        textTransform:"uppercase",
+        letterSpacing:0.6
+      }}
+    >
+      {f.label}
+    </label>
 
-          <div style={{ marginBottom:10 }}>
+    <input
+      type={f.type}
+      value={f.val}
+      placeholder={f.placeholder}
+      onChange={e => f.set(e.target.value)}
+      required
+      style={{
+        width:"100%",
+        background:T.surface,
+        border:"1px solid "+T.border,
+        borderRadius:10,
+        padding:"11px 14px",
+        color:T.bone,
+        fontSize:13,
+        outline:"none"
+      }}
+      onFocus={e=>e.target.style.borderColor=T.teal}
+      onBlur={e=>e.target.style.borderColor=T.border}
+    />
+
+  </div>
+))}
+
+          <div style={{ marginBottom:10, position:"relative" }}>
             <label style={{ fontSize:12, color:T.boneDim, fontWeight:600, display:"block", marginBottom:6, textTransform:"uppercase", letterSpacing:0.6 }}>Password</label>
-            <input type="password" value={password} onChange={e=>setPassword(e.target.value)} required
-              style={{ width:"100%", background:T.surface, border:"1px solid "+T.border, borderRadius:10, padding:"11px 14px", color:T.bone, fontSize:13, outline:"none" }}
+            <input type={showPwd?"text":"password"} value={password} placeholder="Enter Password" onChange={e=>setPassword(e.target.value)} required
+              style={{ width:"100%", background:T.surface, border:"1px solid "+T.border, borderRadius:10, padding:"11px 44px 11px 14px", color:T.bone, fontSize:13, outline:"none" }}
               onFocus={e=>e.target.style.borderColor=T.teal} onBlur={e=>e.target.style.borderColor=T.border} />
+            <div onClick={()=>setShowPwd(v=>!v)} style={{ position:"absolute", right:12, top:34, cursor:"pointer", color:T.boneDim }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                {showPwd ? <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></> : <><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></>}
+              </svg>
+            </div>
             {password && (
               <div style={{ marginTop:8 }}>
                 <div style={{ display:"flex", gap:4, marginBottom:4 }}>
@@ -79,11 +117,16 @@ export default function Register() {
             )}
           </div>
 
-          <div style={{ marginBottom:24 }}>
+          <div style={{ marginBottom:24, position:"relative" }}>
             <label style={{ fontSize:12, color:T.boneDim, fontWeight:600, display:"block", marginBottom:6, textTransform:"uppercase", letterSpacing:0.6 }}>Confirm Password</label>
-            <input type="password" value={confirm} onChange={e=>setConfirm(e.target.value)} required
-              style={{ width:"100%", background:T.surface, border:"1px solid "+(confirm && confirm !== password ? "#FF5A5A" : confirm && confirm === password ? "#4AD66D" : T.border), borderRadius:10, padding:"11px 14px", color:T.bone, fontSize:13, outline:"none" }}
+            <input type={showConfirm?"text":"password"} value={confirm} placeholder="Re-Enter Password" onChange={e=>setConfirm(e.target.value)} required
+              style={{ width:"100%", background:T.surface, border:"1px solid "+(confirm && confirm !== password ? "#FF5A5A" : confirm && confirm === password ? "#4AD66D" : T.border), borderRadius:10, padding:"11px 44px 11px 14px", color:T.bone, fontSize:13, outline:"none" }}
               onFocus={e=>e.target.style.borderColor=T.teal} onBlur={e=>{ if(!confirm)e.target.style.borderColor=T.border }} />
+            <div onClick={()=>setShowConfirm(v=>!v)} style={{ position:"absolute", right:12, top:34, cursor:"pointer", color:T.boneDim }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                {showConfirm ? <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></> : <><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></>}
+              </svg>
+            </div>
             {confirm && <div style={{ fontSize:11, marginTop:5, color: confirm === password ? "#4AD66D" : "#FF5A5A" }}>{confirm === password ? "Passwords match" : "Passwords do not match"}</div>}
           </div>
 

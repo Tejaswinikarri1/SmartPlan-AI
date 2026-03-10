@@ -40,13 +40,13 @@ export default function Login() {
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom:16 }}>
             <label style={{ fontSize:12, color:T.boneDim, fontWeight:600, display:"block", marginBottom:6, textTransform:"uppercase", letterSpacing:0.6 }}>Email</label>
-            <input type="email" value={email} onChange={e=>setEmail(e.target.value)} required
+            <input type="email" value={email} placeholder="you@gmail.com" onChange={e=>setEmail(e.target.value)} required
               style={{ width:"100%", background:T.surface, border:"1px solid "+T.border, borderRadius:10, padding:"11px 14px", color:T.bone, fontSize:13, outline:"none" }}
               onFocus={e=>e.target.style.borderColor=T.teal} onBlur={e=>e.target.style.borderColor=T.border} />
           </div>
           <div style={{ marginBottom:24, position:"relative" }}>
             <label style={{ fontSize:12, color:T.boneDim, fontWeight:600, display:"block", marginBottom:6, textTransform:"uppercase", letterSpacing:0.6 }}>Password</label>
-            <input type={showPwd?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} required
+            <input type={showPwd?"text":"password"} value={password} placeholder="Enter Password"onChange={e=>setPassword(e.target.value)} required
               style={{ width:"100%", background:T.surface, border:"1px solid "+T.border, borderRadius:10, padding:"11px 44px 11px 14px", color:T.bone, fontSize:13, outline:"none" }}
               onFocus={e=>e.target.style.borderColor=T.teal} onBlur={e=>e.target.style.borderColor=T.border} />
             <div onClick={()=>setShowPwd(v=>!v)} style={{ position:"absolute", right:12, top:34, cursor:"pointer", color:T.boneDim }}>
